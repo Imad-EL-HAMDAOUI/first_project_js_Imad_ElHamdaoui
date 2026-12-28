@@ -177,7 +177,7 @@ while (true) {
         alert("l confermation ghalta")
     }
 }
-    users.push({ name: full_Name, email: email, age: age, password: password })
+    users.push({ name: full_Name, email: email, age: age, password: password, balance: 1000, history: [] })
     console.log(users)  
     } 
     
@@ -199,19 +199,18 @@ if (email != null) {
 
         if (password == user.password) {
             alert("mr7ba " + user.name)
-            users.push({ name: full_Name, email: email, age: age, password: password, balance: 1000, history: [] })
 
     while (true) {
-        let choice = prompt("Balance: " + user.balance + " DH\n\n1. Logout\n2. Withdraw\n3. Deposit \n4. History")
+        let choice = prompt("Balance: " + users.balance + " DH\n\n1. Logout\n2. Withdraw\n3. Deposit \n4. History")
 
         if (choice == 1) {
             break
         } else if (choice == 2) {
             let Withdraw = Number(prompt("ch7al baghi tss7ab"))
-            if (Withdraw <= user.balance && Withdraw > 0) {
+            if ((Withdraw <= users.balance) && Withdraw > 0) {
                 user.balance = user.balance - Withdraw
                 alert("tamat l 3amaliya bi najah")
-                user.history.push("Withdraw: " + Withdraw + " DH")
+                users.history.push("Withdraw: " + Withdraw + " DH")
             } else {
                 alert("maymknch lik dir sa7b")
             }
@@ -221,16 +220,16 @@ if (email != null) {
             if (Deposit > 0 && Deposit <= 1000) {
                 user.balance = user.balance + Deposit
                 alert("tamat l 3amaliya bi najah")
-                user.history.push("Deposit: " + Deposit + " DH")
+                users.history.push("Deposit: " + Deposit + " DH")
             } else {
                 alert("maymknch lik deposit")
             }
 
         } else if (choice == 4) {
-            if (user.history.length == 0) {
+            if (users.history.length == 0) {
                 alert("makin walo")
             } else {
-                alert(user.history.join("\n"))
+                alert(users.history.join("\n"))
             }
         }
 }
@@ -241,6 +240,30 @@ if (email != null) {
 }
 
     } else if (hello == 3) {
-        // change password
+        let email = prompt("dakhl l email dyalk")
+
+if (email != null && email != "exit") {
+    let user = findUser(email.toLowerCase())
+
+    if (user == null) {
+        alert("had l email ma kaynch")
+    } else {
+        while (true) {
+            let newPassword = prompt("dakhl password jdid")
+
+            if (newPassword === null || newPassword == "exit") {
+                break
+            }
+
+            if (emailspace(newPassword) && newPassword.length >= 7 && symbol(newPassword)) {
+                user.password = newPassword
+                alert("password tbeddel")
+                break
+            } else {
+                alert("password ghalet, 3awed")
+            }
+        }
+    }
+}
     }
 }
