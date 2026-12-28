@@ -199,6 +199,19 @@ if (email != null) {
 
         if (password == user.password) {
             alert("mr7ba " + user.name)
+            users.push({ name: full_Name, email: email, age: age, password: password, balance: 1000, history: [] })
+
+    while (true) {
+        let choice = prompt("Balance: " + user.balance + " DH\n\n1. Logout\n2. Withdraw\n3. Deposit")
+
+        if (choice == 1) {
+            break               // kheroj, rje3 l menu l kbir
+        } else if (choice == 2) {
+
+        } else if (choice == 3) {
+            
+        }
+}
         } else {
             alert("password ghalet")
         }
