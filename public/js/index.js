@@ -205,11 +205,18 @@ if (email != null) {
         let choice = prompt("Balance: " + user.balance + " DH\n\n1. Logout\n2. Withdraw\n3. Deposit")
 
         if (choice == 1) {
-            break               // kheroj, rje3 l menu l kbir
+            break
         } else if (choice == 2) {
+            let Withdraw = Number(prompt("ch7al baghi tss7ab"))
+            if (Withdraw <= user.balance && Withdraw > 0) {
+                user.balance = user.balance - Withdraw
+                alert("tamat l 3amaliya bi najah")
+            } else {
+                alert("maymknch lik dir sa7b")
+            }
 
         } else if (choice == 3) {
-            
+
         }
 }
         } else {
