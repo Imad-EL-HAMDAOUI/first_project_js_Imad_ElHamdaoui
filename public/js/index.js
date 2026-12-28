@@ -202,7 +202,7 @@ if (email != null) {
             users.push({ name: full_Name, email: email, age: age, password: password, balance: 1000, history: [] })
 
     while (true) {
-        let choice = prompt("Balance: " + user.balance + " DH\n\n1. Logout\n2. Withdraw\n3. Deposit")
+        let choice = prompt("Balance: " + user.balance + " DH\n\n1. Logout\n2. Withdraw\n3. Deposit \n4. History")
 
         if (choice == 1) {
             break
@@ -211,12 +211,27 @@ if (email != null) {
             if (Withdraw <= user.balance && Withdraw > 0) {
                 user.balance = user.balance - Withdraw
                 alert("tamat l 3amaliya bi najah")
+                user.history.push("Withdraw: " + Withdraw + " DH")
             } else {
                 alert("maymknch lik dir sa7b")
             }
 
         } else if (choice == 3) {
+            let Deposit = Number(prompt("ch7al baghi deposit"))
+            if (Deposit > 0 && Deposit <= 1000) {
+                user.balance = user.balance + Deposit
+                alert("tamat l 3amaliya bi najah")
+                user.history.push("Deposit: " + Deposit + " DH")
+            } else {
+                alert("maymknch lik deposit")
+            }
 
+        } else if (choice == 4) {
+            if (user.history.length == 0) {
+                alert("makin walo")
+            } else {
+                alert(user.history.join("\n"))
+            }
         }
 }
         } else {
