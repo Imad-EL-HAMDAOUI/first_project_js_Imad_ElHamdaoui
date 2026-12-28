@@ -1,7 +1,3 @@
-let hello = prompt("Welcome to Bank Application!\n\nChoose an option:\n1. Sign up\n2. Logi\n3. Change password")
-
-let i = 0
-
 function startsWithCapitalLetter(nom) {
     let words = nom.split(" ");
 
@@ -88,6 +84,16 @@ function symbol(str) {
         return false
     }
 }
+function findUser(email) {
+    let i = 0
+    while (i < users.length) {
+        if (users[i].email == email) {
+            return users[i]
+        }
+        i++
+    }
+    return null
+}
 
 
 
@@ -95,6 +101,8 @@ function symbol(str) {
 
 
 
+let hello = ""
+let i = 0
 
 
 
@@ -102,7 +110,12 @@ function symbol(str) {
 let valide = "false"
 let users = []
 
-if (hello == 1) {
+
+
+while (true) {
+    hello = prompt("Welcome to Bank Application!\n\nChoose an option:\n1. Sign up\n2. Logi\n3. Change password")        // l menu
+
+    if (hello == 1) {
     let full_Name = ""
     let email = ""
     let age = ""
@@ -164,28 +177,35 @@ if (hello == 1) {
         alert("l confermation ghalta")
     }
 }
-
     users.push({ name: full_Name, email: email, age: age, password: password })
-    console.log(users)
-    hello = prompt("Welcome to Bank Application!\n\nChoose an option:\n1. Sign up\n2. Logi\n3. Change password")
-}
- else if (hello == 2) {
-    console.log("finsq");
-} else if (hello == 3) {
-    console.log("find");
-} else {
+    console.log(users)  
+    } 
     
+    
+    
+    
+    
+    
+    else if (hello == 2) {
+
+        let email = prompt("dakhl l email dyalk")
+if (email != null) {
+    let user = findUser(email.toLowerCase())
+
+    if (user == null) {
+        alert("had l email ma kaynch")
+    } else {
+        let password = prompt("dakhl password")
+
+        if (password == user.password) {
+            alert("mr7ba " + user.name)
+        } else {
+            alert("password ghalet")
+        }
+    }
 }
 
-
-
-
-
-
-// while (i) {
-//         let email = prompt("dakhl l email dyalk")
-//         let age = prompt("dakhl l'age dyalk")
-//         let password = prompt("dakhl password")
-//         let password_confirm = prompt("confirme l password")
-//         i++
-//     }
+    } else if (hello == 3) {
+        // change password
+    }
+}
