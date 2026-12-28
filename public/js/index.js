@@ -73,6 +73,21 @@ function emailExists(email) {
     }
     return true
 }
+function symbol(str) {
+    let i = 0
+    let y = 0
+    while (str[i]) {
+        if (str[i] == "+" || str[i] == "-" || str[i] == "*" || str[i] == "#" || str[i] == "@" || str[i] == "/") {
+            y = y + 1
+        }
+        i++
+    }
+    if (y >= 1) {
+        return true
+    } else {
+        return false
+    }
+}
 
 
 
@@ -91,6 +106,7 @@ if (hello == 1) {
     let full_Name = ""
     let email = ""
     let age = ""
+    let password = ""
 
     while (valide == "false") {
         full_Name = prompt("dakhl smitk l kamla")
@@ -117,7 +133,7 @@ if (hello == 1) {
     }
     valide = "false"
     while (valide == "false") {
-        let age = prompt("dakhl l'age dyalk")
+        age = prompt("dakhl l'age dyalk")
 
         if (age != null && age.length < 3 && /^[0-9]+$/.test(age) && emailspace(age)) {
             alert("good")
@@ -128,18 +144,30 @@ if (hello == 1) {
     }
     valide = "false"
     while (valide == "false") {
-       let password = prompt("dakhl password")
+       password = prompt("dakhl password")
 
-        if (emailspace(password) && ) {
+        if (password != null && emailspace(password) && password.length >= 7 && symbol(password)) {
             alert("good")
             valide = "true"
         } else {
-            alert("age ghalet, 3awed")
+            alert("password ghalet, 3awed")
         }
     }
+    let password_confirm = ""
+    valide = "false"
+    while (valide == "false") {
+    password_confirm = prompt("confirmé l password")
 
-    users.push({ name: full_Name, email: email, age: age })
+    if (password_confirm == password) {
+        valide = "true"
+    } else {
+        alert("l confermation ghalta")
+    }
+}
+
+    users.push({ name: full_Name, email: email, age: age, password: password })
     console.log(users)
+    hello = prompt("Welcome to Bank Application!\n\nChoose an option:\n1. Sign up\n2. Logi\n3. Change password")
 }
  else if (hello == 2) {
     console.log("finsq");
